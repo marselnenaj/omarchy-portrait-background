@@ -22,7 +22,7 @@ Item {
 
   required property var host
 
-  readonly property string pluginVersion: "1.0.3"
+  readonly property string pluginVersion: "1.0.4"
   readonly property string home: Quickshell.env("HOME")
   readonly property string themeLink: home + "/.local/state/omarchy/current/theme"
   readonly property string cacheDir: (Quickshell.env("XDG_CACHE_HOME") || (home + "/.cache")) + "/bogen/portrait-background"

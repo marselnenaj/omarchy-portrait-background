@@ -33,6 +33,20 @@ class PatchTest(unittest.TestCase):
         for kept in ['target: "background"', "MouseArea {", "root.recoverBackground(path)"]:
             self.assertIn(kept, out.source)
 
+    def test_patches_omarchy_46_anchor_shape(self):
+        stock_46 = (
+            FIXTURE
+            .replace(
+                "        if (!root.incomingBackground || root.revealProgress !== 0 || maskReady) return\n",
+                "        if (!incomingReady() || root.revealProgress >= 1 || maskReady) return\n",
+            )
+            .replace("      MouseArea {\n      }\n", "      DesktopClicks { service: root }\n")
+        )
+        out = pb.patch_background(stock_46)
+        self.assertTrue(out.ok, out.reason)
+        self.assertIn("if (root.portrait.holding) return // bogen.portrait-background", out.source)
+        self.assertIn("DesktopClicks { service: root }", out.source)
+
     def test_refuses_an_already_patched_file(self):
         out = pb.patch_background(pb.patch_background(FIXTURE).source)
         self.assertFalse(out.ok)

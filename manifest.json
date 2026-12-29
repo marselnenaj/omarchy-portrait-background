@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "bogen.portrait-background",
   "name": "Portrait Background",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "author": "Marsel Nenaj",
   "license": "MIT",
   "description": "Theme-provided portrait wallpapers, automatically matched to each monitor's shape.",

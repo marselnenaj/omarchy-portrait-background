@@ -49,6 +49,14 @@ Item {
           readonly property string framePath: root.incomingBackground || root.preparedBackground
       }
 
+      Connections {
+        target: root
+        function onIncomingBackgroundChanged() {
+          panel.maskReady = false
+          panel.maybeStartReveal()
+        }
+      }
+
       MouseArea {
       }
     }

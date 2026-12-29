@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8ee600" alt="License: MIT"></a>
-  <a href="https://github.com/marselnenaj/omarchy-portrait-background/releases"><img src="https://img.shields.io/badge/version-1.0.3-8ee600" alt="Version 1.0.3"></a>
+  <a href="https://github.com/marselnenaj/omarchy-portrait-background/releases"><img src="https://img.shields.io/badge/version-1.0.4-8ee600" alt="Version 1.0.4"></a>
   <img src="https://img.shields.io/badge/made_for-Omarchy-b58cff" alt="Made for Omarchy">
   <a href="https://github.com/marselnenaj/omarchy-portrait-background/actions/workflows/ci.yml"><img src="https://github.com/marselnenaj/omarchy-portrait-background/actions/workflows/ci.yml/badge.svg" alt="Tests"></a>
 </p>
@@ -60,12 +60,12 @@ this release does not pair a different portrait image with every landscape image
 You need **Omarchy with its Quickshell background plugin**, Python 3, Git, Bash and GNU
 coreutils. These tools normally ship with Omarchy. The installer checks the actual
 `Background.qml` on your machine before writing the plugin. The release was checked
-on **Omarchy 4.5.0-3**; other versions must pass the same compatibility checks.
+on **Omarchy 4.6.1-1** (and retains compatibility with 4.5.x anchors); other versions must pass the same compatibility checks.
 
 Clone the release and inspect the installation plan:
 
 ```sh
-git clone --branch v1.0.3 --depth 1 https://github.com/marselnenaj/omarchy-portrait-background.git ~/.local/share/omarchy-portrait-background
+git clone --branch v1.0.4 --depth 1 https://github.com/marselnenaj/omarchy-portrait-background.git ~/.local/share/omarchy-portrait-background
 cd ~/.local/share/omarchy-portrait-background
 ./portrait-background status
 ./portrait-background install
@@ -133,13 +133,13 @@ Keep the checkout and switch to the release you want to install:
 ```sh
 cd ~/.local/share/omarchy-portrait-background
 git fetch --tags origin
-git switch --detach v1.0.3
+git switch --detach v1.0.4
 ./portrait-background install
 ./portrait-background install --apply
 ./portrait-background status --live
 ```
 
-Replace `v1.0.3` with the new release tag when updating. Before replacing files, the
+Replace `v1.0.4` with the new release tag when updating. Before replacing files, the
 installer backs up the previous version. Hand-edited plugin files require `--force`.
 
 After an **Omarchy update**, run `status` again. If the stock background renderer changed,

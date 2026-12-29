@@ -1,8 +1,8 @@
 {
   "format": 1,
   "plugin": "portrait-background",
-  "patch": 1,
-  "pluginVersion": "1.0.3",
+  "patch": 2,
+  "pluginVersion": "1.0.4",
   "marker": "// bogen.portrait-background",
   "stockFile": "shell/plugins/background/Background.qml",
   "requires": [
@@ -29,8 +29,8 @@
     },
     {
       "name": "reveal waits for the new map",
-      "find": "      function maybeStartReveal() {\n        if (!root.incomingBackground || root.revealProgress !== 0 || maskReady) return\n",
-      "replace": "      // bogen.portrait-background: this screen's picture for a global path and the map its frame started with.\n      function screenPath(path, map) {\n        return root.portrait.screenPath(path, map, width, height)\n      }\n\n      function maybeStartReveal() {\n        if (root.portrait.holding) return // bogen.portrait-background\n        if (!root.incomingBackground || root.revealProgress !== 0 || maskReady) return\n"
+      "find": "      function maybeStartReveal() {\n",
+      "replace": "      // bogen.portrait-background: this screen's picture for a global path and the map its frame started with.\n      function screenPath(path, map) {\n        return root.portrait.screenPath(path, map, width, height)\n      }\n\n      function maybeStartReveal() {\n        if (root.portrait.holding) return // bogen.portrait-background\n"
     },
     {
       "name": "displayed frame",
@@ -59,8 +59,8 @@
     },
     {
       "name": "reveal resumes when the map arrives",
-      "find": "      MouseArea {\n",
-      "replace": "      Connections { // bogen.portrait-background\n        target: root.portrait\n        function onHoldingChanged() { panel.maybeStartReveal() }\n      }\n\n      MouseArea {\n"
+      "find": "      Connections {\n        target: root\n        function onIncomingBackgroundChanged() {\n          panel.maskReady = false\n          panel.maybeStartReveal()\n        }\n      }\n",
+      "replace": "      Connections {\n        target: root\n        function onIncomingBackgroundChanged() {\n          panel.maskReady = false\n          panel.maybeStartReveal()\n        }\n      }\n\n      Connections { // bogen.portrait-background\n        target: root.portrait\n        function onHoldingChanged() { panel.maybeStartReveal() }\n      }\n"
     },
     {
       "name": "status over IPC",

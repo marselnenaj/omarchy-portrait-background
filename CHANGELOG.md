@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4 — 2026-12-29
+
+- Update `patch/background-patch.json` (patch 2) so Omarchy 4.6+ stock `Background.qml` (`incomingReady()` and `DesktopClicks`) patches cleanly while keeping compatibility with Omarchy 4.5.x stock anchors.
+- Refresh the marketplace review snapshot (`plugin/Background.qml`, `manifest.json`, `patch/marketplace-snapshot.json`) against Omarchy `4.6.1-1`.
+
 ## 1.0.3 — 2026-11-05
 
 First public release. Versions through 1.0.2 were internal development builds.
